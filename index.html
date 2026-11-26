@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Робофрейм · система бренда</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@800&display=swap">
+<style>
+/* Раскладка: одна колонка 1180px, липкая панель-конструктор сверху; вся страница перекрашивается выбранной палитрой */
+:root{
+  --paper:#F5F5F3; --ink:#0A0A0A; --acc:#0A0A0A; --accd:#FFFFFF; --onacc:#FFFFFF;
+  --card:#FFFFFF; --rule:rgba(0,0,0,.14); --mute:rgba(0,0,0,.62); --muted:rgba(255,255,255,.68);
+  --sans:'Manrope','Helvetica Neue',Arial,sans-serif; --mono:'JetBrains Mono','SF Mono',Menlo,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:9rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.55 var(--sans);transition:background .35s,color .35s}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:800;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.4vw,4.4rem)}
+h2{font-size:clamp(1.8rem,3.6vw,2.8rem)}
+h3{font-size:1.25rem;line-height:1.2}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.s-dark :focus-visible{outline-color:#fff}
+.wrap{max-width:73.75rem;margin:0 auto;padding-left:max(1.25rem,env(safe-area-inset-left,0px));padding-right:max(1.25rem,env(safe-area-inset-right,0px))}
+section{padding-block:5rem}
+section>.wrap{display:flex;flex-direction:column;gap:2rem}
+.lab{font:500 .76rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.s-dark .lab{color:var(--muted)}
+.lead{font-size:1.15rem;max-width:44rem;color:var(--mute)}
+.s-dark .lead{color:var(--muted)}
+.mut{color:var(--mute)} .s-dark .mut{color:var(--muted)}
+.s-dark{background:var(--ink);color:#fff;transition:background .35s}
+.s-light{background:var(--card);color:var(--ink)}
+.s-acc{background:var(--acc);color:var(--onacc);transition:background .35s}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:1rem}
+.card{background:var(--card);padding:1.6rem;display:flex;flex-direction:column;gap:.7rem;min-width:0}
+.s-dark .card{background:rgba(255,255,255,.07)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:.6rem 1.3rem;border:0;cursor:pointer;font-weight:700;background:var(--ink);color:#fff;text-decoration:none;transition:background .35s}
+.btn.line{background:none;color:inherit;border:1px solid currentColor}
+/* конструктор */
+.bar{position:sticky;top:0;z-index:20;background:var(--ink);color:#fff;transition:background .35s}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.75rem;align-items:center;padding-block:.7rem}
+.brand{font-weight:800;letter-spacing:.03em;margin-right:auto;text-decoration:none}
+.grp{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.grp>span{font:500 .68rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+.seg{display:flex;flex-wrap:wrap;gap:2px}
+.seg button{min-height:2.2rem;padding:.3rem .7rem;border:0;cursor:pointer;background:rgba(255,255,255,.1);color:#fff;font-size:.85rem;font-weight:500;display:flex;align-items:center;gap:.4rem}
+.seg button[aria-pressed="true"]{background:#fff;color:#0A0A0A;font-weight:700}
+.sw{width:.9rem;height:.9rem;display:inline-flex;flex:none;border:1px solid rgba(128,128,128,.6)}
+.sw i{flex:1}
+@media (max-width:52rem){.bar{position:static}html{scroll-padding-top:1rem}}
+/* сцена */
+.stage{min-height:26rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;padding:3rem 1.25rem;text-align:center}
+.lock{display:inline-flex;align-items:center;gap:.48em;line-height:1;text-align:left;max-width:100%}
+.lock svg{flex:none;display:block}
+.lock .wm{font-family:var(--sans);font-weight:800;letter-spacing:.03em;white-space:nowrap}
+.lock .wm.u{font-family:'Unbounded',var(--sans);letter-spacing:-.01em}
+.lock .wm.u svg{display:inline-block;height:.76em;width:.76em;vertical-align:-.03em;margin:0 .04em}
+.lock .col{display:flex;flex-direction:column;gap:.38em;min-width:0}
+.lock .dn{font:500 max(.3em,.66rem) var(--mono);letter-spacing:.18em;text-transform:uppercase;white-space:nowrap}
+.shapes{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 1.75rem;font:500 .8rem var(--mono);letter-spacing:.06em}
+.shapes span{display:inline-flex;align-items:center;gap:.5rem}
+.row{display:flex;flex-wrap:wrap;gap:1rem 2.5rem;align-items:center;padding:1.4rem 1.6rem;background:var(--card)}
+.row .lk{flex:1 1 20rem;min-width:0;overflow:hidden}
+.row .tx{flex:1 1 18rem;min-width:0}
+.tbl{overflow-x:auto;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:32rem}
+th,td{text-align:left;padding:.9rem 1.1rem;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font:500 .74rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.mk{display:flex;align-items:center;justify-content:center;min-height:14rem;padding:1.5rem}
+.media{padding:0;gap:0}
+.media .tx{padding:1.5rem;display:flex;flex-direction:column;gap:.7rem;flex:1}
+.pal{display:flex;flex-direction:column}
+.pal>div{display:flex;align-items:center;justify-content:center;padding:1.4rem 1rem;min-width:0;overflow:hidden}
+.chips{display:flex;height:.9rem}
+.chips i{flex:1}
+.use{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:1rem}
+.use>div{min-height:12rem;padding:1.4rem;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;min-width:0;overflow:hidden}
+.pick{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;justify-content:space-between;padding:1.6rem}
+.pick b{font-size:1.4rem;font-weight:800}
+ol.q{margin:0;padding-left:1.3rem;display:flex;flex-direction:column;gap:.8rem;max-width:46rem}
+footer{padding-block:2.5rem;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body,.s-dark,.s-acc,.bar,.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="bar" role="region" aria-label="Конструктор логотипа">
+  <div class="wrap">
+    <a class="brand" href="#top">РОБОФРЕЙМ · СИСТЕМА БРЕНДА</a>
+    <div class="grp"><span id="g1">Знак</span><div class="seg" role="group" aria-labelledby="g1" data-set="mark"></div></div>
+    <div class="grp"><span id="g2">Палитра</span><div class="seg" role="group" aria-labelledby="g2" data-set="pal"></div></div>
+    <div class="grp"><span id="g3">Направление</span><div class="seg" role="group" aria-labelledby="g3" data-set="dir"></div></div>
+  </div>
+</div>
+
+<main id="top">
+
+<section class="s-dark" data-surface="dark" style="padding-block:0">
+  <div class="wrap stage">
+    <span class="lab">Нажимайте кнопки наверху: меняется вся страница</span>
+    <div data-lock data-size="clamp(1.9rem,6.2vw,4.6rem)"></div>
+    <h1 style="font-size:clamp(1.5rem,3.2vw,2.4rem);max-width:40rem">Рамка одна. Точка — это дело, которым мы заняты</h1>
+    <div class="shapes" id="legend"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="lab">01 · Философия</span>
+    <h2>Что общего у стройки, поля, операционной и неба</h2>
+    <p class="lead">Во всех четырёх местах есть граница, внутри которой ошибаться нельзя: стена в допуске, ряд посева, операционное поле, коридор полёта. Робофрейм ставит в эту границу робота и отвечает за то, что получится внутри.</p>
+    <div class="grid">
+      <div class="card"><span class="lab">Фрейм</span><h3>Это граница</h3><p class="mut">Рамка, каркас, допуск. То, что отделяет «сделано как надо» от «почти». Она одинакова для всех направлений, поэтому знак у компании один.</p></div>
+      <div class="card"><span class="lab">Точка</span><h3>Это результат</h3><p class="mut">Заказчик покупает не робота и не смену, а принятую работу. Точка стоит внутри рамки: результат в допуске.</p></div>
+      <div class="card"><span class="lab">Робо</span><h3>Это способ</h3><p class="mut">Сегодня манипулятор красит стену, завтра беспилотник облетает поле. Техника меняется, обещание остаётся.</p></div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Направление</th><th>Что здесь значит «фрейм»</th><th>Что здесь «точка»</th></tr></thead>
+      <tbody>
+        <tr><td><b>Строй</b></td><td>Каркас здания и допуск на отделку</td><td>Принятый по акту объём работ</td></tr>
+        <tr><td><b>Беспилотные системы</b></td><td>Планер аппарата, по-английски airframe, и коридор полёта</td><td>Выполненный маршрут или задание</td></tr>
+        <tr><td><b>Агро</b></td><td>Граница поля и координатная сетка обработки</td><td>Обработанный гектар</td></tr>
+        <tr><td><b>Мед</b></td><td>Рама, которая задаёт точность инструмента</td><td>Процедура, выполненная в заданной точке</td></tr>
+      </tbody>
+    </table></div>
+    <p class="mut" style="font-size:.9rem">Агро и мед — пока только намерения. Формулировки для них здесь условные и показывают, что идея знака выдерживает новые направления.</p>
+  </div>
+</section>
+
+<section class="s-dark" data-surface="dark">
+  <div class="wrap">
+    <span class="lab">02 · Архитектура</span>
+    <h2>Один знак на всю компанию. Направление меняет только точку</h2>
+    <p class="lead">Рамка и название остаются. У каждого направления своя форма точки, свой цвет и подпись. Новое направление добавляется за минуту и не требует нового логотипа.</p>
+    <div style="display:flex;flex-direction:column;gap:2px" id="arch"></div>
+    <div class="grid">
+      <div class="card"><h3>Репутация одна</h3><p class="mut">Доверие, заработанное на стройке, сразу работает на беспилотники и агро.</p></div>
+      <div class="card"><h3>Дешевле втрое</h3><p class="mut">Один сайт, один комплект документов, одна регистрация товарного знака.</p></div>
+      <div class="card"><h3>Знак не врёт</h3><p class="mut">Он не рисует стену или дрон, поэтому подходит любому делу. О деле говорит подпись.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="lab">03 · Три знака</span>
+    <h2>Три способа нарисовать рамку и точку</h2>
+    <p class="lead">Все три построены на сетке 100 × 100 с одной толщиной линии. Нажмите «Примерить», и знак встанет на всю страницу.</p>
+    <div class="grid" id="marks"></div>
+  </div>
+</section>
+
+<section class="s-dark" data-surface="dark">
+  <div class="wrap">
+    <span class="lab">04 · Палитры</span>
+    <h2>Пять цветовых характеров</h2>
+    <p class="lead">У каждой палитры тёмный цвет, светлый фон и один акцент. Цвета направлений поверх любой палитры одни и те же.</p>
+    <div class="grid" id="pals"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="lab">05 · На носителях</span>
+    <h2>Как выбранное сочетание живёт в деле</h2>
+    <div class="use">
+      <div class="s-dark" data-surface="dark"><span class="lab">Визитка</span><div data-lock data-size="1.5rem"></div><span class="lab">[Имя Фамилия] · [телефон]</span></div>
+      <div class="s-light" data-surface="light"><span class="lab">Шапка документа</span><div data-lock data-size="1.3rem"></div><span class="lab">Акт приёмки № [номер]</span></div>
+      <div class="s-acc" data-surface="acc"><span class="lab" style="color:inherit">Табличка на объекте</span><div data-lock data-size="1.35rem"></div><b style="font-size:1.25rem;line-height:1.15">Здесь работает робот</b></div>
+      <div class="s-dark" data-surface="dark" style="align-items:center;justify-content:center"><div data-lock data-only="mark" data-size="6.5rem"></div><span class="lab">Аватар и значок</span></div>
+    </div>
+    <div class="row" data-surface="light" style="justify-content:space-between">
+      <span class="lab">В одну строку с логотипом заказчика</span>
+      <div style="display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap"><div data-lock data-size="1.25rem"></div><span style="width:1px;height:2.2rem;background:var(--rule)"></span><span class="lab">[логотип застройщика]</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="s-dark" data-surface="dark">
+  <div class="wrap">
+    <span class="lab">06 · Что отложено</span>
+    <h2>Почему здесь нет руки у стены и робота в каске</h2>
+    <p class="lead">В предыдущих заходах было семнадцать вариантов. Знаки, которые буквально рисуют стройку, понятнее всех, но перестают подходить в тот день, когда компания выходит в агро или медтех. Они остались в архиве.</p>
+    <div><a class="btn line" href="https://ulyanakuznetsova1306-beep.github.io/roboframe-site/logos.html">Открыть архив из семнадцати вариантов</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="lab">07 · Выбор</span>
+    <h2>Три вопроса, чтобы выбрать</h2>
+    <ol class="q">
+      <li><b>Узнаете ли вы знак через неделю?</b> Закройте страницу и нарисуйте его по памяти. Что нарисовалось, то и работает.</li>
+      <li><b>Не стыдно ли поставить его рядом с логотипом крупного застройщика?</b> Проверьте в блоке «На носителях».</li>
+      <li><b>Выдержит ли он направление, которого ещё нет?</b> Переключите «Агро» и «Мед» наверху и посмотрите, не стало ли странно.</li>
+    </ol>
+    <div class="pick s-dark" data-surface="dark">
+      <div><span class="lab">Сейчас выбрано</span><br><b id="cur"></b></div>
+      <button class="btn" type="button" id="copy" style="background:#fff;color:#0A0A0A">Скопировать выбор</button>
+    </div>
+    <p class="mut" style="font-size:.9rem">Это эскизы для выбора направления. Финальный знак должен отрисовать дизайнер, а перед регистрацией его нужно проверить на схожесть с чужими товарными знаками.</p>
+  </div>
+</section>
+
+</main>
+<footer class="s-dark"><div class="wrap lab">Робофрейм · черновик системы бренда</div></footer>
+
+<script>
+(function(){
+var MARKS={
+  frame:{name:'Рамка и точка',short:'Рамка',idea:'Две скобы образуют рамку, открытую по диагонали вверх. Точка стоит в центре.',plus:'Самый спокойный и универсальный. Рамка не замкнута: компании есть куда расти.',risk:'Рамок в логотипах много, нужна проверка на схожесть.'},
+  letter:{name:'Буква Р',short:'Буква Р',idea:'Квадратная рамка на стойке складывается в русскую «Р». Точка внутри буквы.',plus:'Привязан к названию: первая буква, рамка и точка в одном знаке. Легко запомнить.',risk:'В латинице читается как P; монограмм из одной буквы много.'},
+  word:{name:'Слово',short:'Слово',idea:'Отдельного знака нет. В названии обе «О» стали рамками, во второй стоит точка.',plus:'Название работает само. Выглядит дорого и взросло.',risk:'Для аватара и шильда остаётся одна рамка с точкой, без слова она безлика.'}
+};
+var PALS={
+  mono:{name:'Монохром',paper:'#F5F5F3',ink:'#0A0A0A',acc:'#0A0A0A',accd:'#FFFFFF',onacc:'#FFFFFF',idea:'Чёрный и белый. Цвет появляется только у направлений.',fit:'Подходит всем направлениям сразу. Рекомендуемая база.',risk:'Без цвета направления выглядит строго и холодно.'},
+  cobalt:{name:'Кобальт',paper:'#F1F3F9',ink:'#0F1B3D',acc:'#2F5BFF',accd:'#7F9BFF',onacc:'#FFFFFF',idea:'Глубокий синий и яркий кобальт. Цвет инженерных компаний.',fit:'Доверие и точность: хорошо для застройщиков, меда и госзаказчиков.',risk:'Синих технологических брендов очень много.'},
+  clay:{name:'Глина',paper:'#F3EEE6',ink:'#221C18',acc:'#D9481F',accd:'#FF7A4D',onacc:'#FFFFFF',idea:'Тёплый уголь, песок и обожжённая глина. Цвет материала.',fit:'Стройка и агро: земля, кирпич, ремесло.',risk:'Меньше ощущения технологии, для меда слишком тёплая.'},
+  mint:{name:'Мята',paper:'#EEF5F2',ink:'#0D2420',acc:'#0E9F7E',accd:'#3BE0B5',onacc:'#FFFFFF',idea:'Тёмная хвоя и свежая мята. Цвет чистоты и заботы.',fit:'Мед, агро и экологичная подача.',risk:'Для стройки и тяжёлой техники мягковата.'},
+  signal:{name:'Сигнал',paper:'#ECEDE9',ink:'#15181C',acc:'#15181C',accd:'#C8F135',onacc:'#FFFFFF',idea:'Графит и сигнальный жёлто-зелёный, как жилет на площадке.',fit:'Стройка и промышленность: заметно и по делу.',risk:'Резко и «по-стартаповски»; для меда не подходит.'}
+};
+var DIRS={
+  all:{name:'Общий',label:'',shape:'sq',color:null,desc:'Знак всей компании'},
+  stroy:{name:'Строй',label:'Строй',shape:'sq',color:'#F2A900',desc:'Роботизированная отделка и строительные работы',why:'Квадрат — модуль, кирпич, плитка.'},
+  bas:{name:'Беспилотные',label:'Беспилотные системы',shape:'tr',color:'#8B6BFF',desc:'Гражданские беспилотные системы',why:'Треугольник — курс и стрелка направления.'},
+  agro:{name:'Агро',label:'Агро',shape:'ci',color:'#4CB648',desc:'Автономная техника для поля и теплицы',why:'Круг — зерно и семя.'},
+  med:{name:'Мед',label:'Мед',shape:'pl',color:'#12A9C4',desc:'Роботизированные системы для медицины',why:'Крест — привычный знак медицины.'}
+};
+var S={mark:'frame',pal:'mono',dir:'all'},auto=true;
+try{var sv=JSON.parse(localStorage.getItem('rf-brand')||'null');if(sv&&MARKS[sv.mark]&&PALS[sv.pal]&&DIRS[sv.dir]){S=sv;auto=false;}}catch(e){}
+
+function shape(k,cx,cy,s,f){
+  if(k==='ci')return '<circle cx="'+cx+'" cy="'+cy+'" r="'+(s*0.58)+'" fill="'+f+'"/>';
+  if(k==='pl'){var t=s*0.4,l=s*1.2;return '<rect x="'+(cx-t/2)+'" y="'+(cy-l/2)+'" width="'+t+'" height="'+l+'" fill="'+f+'"/><rect x="'+(cx-l/2)+'" y="'+(cy-t/2)+'" width="'+l+'" height="'+t+'" fill="'+f+'"/>';}
+  if(k==='tr'){var h=s*0.64;return '<polygon points="'+cx+','+(cy-h)+' '+(cx+h)+','+(cy+h*0.82)+' '+(cx-h)+','+(cy+h*0.82)+'" fill="'+f+'"/>';}
+  return '<rect x="'+(cx-s/2)+'" y="'+(cy-s/2)+'" width="'+s+'" height="'+s+'" fill="'+f+'"/>';
+}
+function inner(m,sh,fg,dot){
+  if(m==='frame')return '<path d="M17 64V17H64" fill="none" stroke="'+fg+'" stroke-width="14"/><path d="M36 83H83V36" fill="none" stroke="'+fg+'" stroke-width="14"/>'+shape(sh,50,50,16,dot);
+  if(m==='letter')return '<rect x="20" y="10" width="14" height="80" fill="'+fg+'"/><rect x="27" y="17" width="46" height="46" fill="none" stroke="'+fg+'" stroke-width="14"/>'+shape(sh,50,40,13,dot);
+  return '<rect x="17" y="17" width="66" height="66" fill="none" stroke="'+fg+'" stroke-width="14"/>'+shape(sh,50,50,18,dot);
+}
+function svg(m,sh,fg,dot,size,label){
+  return '<svg viewBox="0 0 100 100" style="width:'+size+';height:'+size+'"'+(label?' role="img" aria-label="'+label+'"':' aria-hidden="true"')+'>'+inner(m,sh,fg,dot)+'</svg>';
+}
+function oSvg(sh,fg,dot,withDot){
+  return '<svg viewBox="0 0 100 100" aria-hidden="true"><rect x="10" y="10" width="80" height="80" fill="none" stroke="'+fg+'" stroke-width="20"/>'+(withDot?shape(sh,50,50,24,dot):'')+'</svg>';
+}
+function colors(surface,pal,dir){
+  var p=PALS[pal],d=DIRS[dir],fg,dot;
+  if(surface==='dark'){fg='#FFFFFF';dot=d.color||p.accd;}
+  else if(surface==='acc'){fg=p.onacc;dot=p.onacc;}
+  else{fg=p.ink;dot=d.color||p.acc;}
+  return {fg:fg,dot:dot};
+}
+function lockup(m,dir,pal,surface,size,only){
+  var c=colors(surface,pal,dir),d=DIRS[dir],sh=d.shape,label='Робофрейм'+(d.label?' '+d.label:'');
+  if(only==='mark')return svg(m,sh,c.fg,c.dot,size,label);
+  var wm=m==='word'
+    ? '<span class="wm u">Р'+oSvg(sh,c.fg,c.dot,false)+'Б'+oSvg(sh,c.fg,c.dot,true)+'ФРЕЙМ</span>'
+    : '<span class="wm">РОБОФРЕЙМ</span>';
+  var dn=d.label?'<span class="dn" style="color:'+(surface==='acc'?c.fg:c.dot)+'">'+d.label+'</span>':'';
+  return '<span class="lock" style="font-size:'+size+';color:'+c.fg+'" role="img" aria-label="'+label+'">'+(m==='word'?'':svg(m,sh,c.fg,c.dot,'1.84em'))+'<span class="col">'+wm+dn+'</span></span>';
+}
+function surfOf(el){var s=el.closest('[data-surface]');return s?s.dataset.surface:'light';}
+function renderLocks(){
+  document.querySelectorAll('[data-lock]').forEach(function(el){
+    el.innerHTML=lockup(el.dataset.mark||S.mark,el.dataset.dir||S.dir,el.dataset.pal||S.pal,surfOf(el),el.dataset.size||'1.4rem',el.dataset.only);
+  });
+}
+function applyPal(){
+  var p=PALS[S.pal],r=document.documentElement.style;
+  r.setProperty('--paper',p.paper);r.setProperty('--ink',p.ink);r.setProperty('--acc',p.acc);r.setProperty('--accd',p.accd);r.setProperty('--onacc',p.onacc);
+}
+function seg(set,items,fmt){
+  var box=document.querySelector('.seg[data-set="'+set+'"]');
+  box.innerHTML=Object.keys(items).map(function(k){return '<button type="button" data-val="'+k+'">'+fmt(k,items[k])+'</button>';}).join('');
+}
+function sync(){
+  document.querySelectorAll('.seg').forEach(function(box){
+    box.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(S[box.dataset.set]===b.dataset.val));});
+  });
+  document.querySelectorAll('[data-try]').forEach(function(b){
+    var on=S[b.dataset.try]===b.dataset.val;b.textContent=on?'Выбрано':'Примерить';b.setAttribute('aria-pressed',String(on));
+  });
+  var d=DIRS[S.dir];
+  document.getElementById('cur').textContent='Знак «'+MARKS[S.mark].name+'», палитра «'+PALS[S.pal].name+'»';
+  applyPal();renderLocks();
+  try{localStorage.setItem('rf-brand',JSON.stringify(S));}catch(e){}
+}
+function set(k,v,user){if(user)auto=false;S[k]=v;sync();}
+
+seg('mark',MARKS,function(k,m){return m.short;});
+seg('pal',PALS,function(k,p){return '<span class="sw"><i style="background:'+p.ink+'"></i><i style="background:'+(p.accd)+'"></i></span>'+p.name;});
+seg('dir',DIRS,function(k,d){return d.name;});
+
+document.getElementById('legend').innerHTML=['stroy','bas','agro','med'].map(function(k){
+  var d=DIRS[k];return '<span><svg viewBox="0 0 40 40" width="18" height="18" aria-hidden="true">'+shape(d.shape,20,20,24,d.color)+'</svg>'+d.label.toUpperCase()+'</span>';
+}).join('');
+
+document.getElementById('arch').innerHTML=['all','stroy','bas','agro','med'].map(function(k){
+  var d=DIRS[k];
+  return '<div class="row" data-surface="light" style="color:var(--ink)"><div class="lk"><div data-lock data-dir="'+k+'" data-size="clamp(1.15rem,2.6vw,1.7rem)"></div></div><div class="tx"><b>'+d.desc+'</b><p class="mut" style="font-size:.92rem">'+(d.why||'Квадрат по умолчанию: знак всей компании.')+'</p></div></div>';
+}).join('');
+
+document.getElementById('marks').innerHTML=Object.keys(MARKS).map(function(k){
+  var m=MARKS[k];
+  return '<article class="card media"><div class="mk s-dark" data-surface="dark"><div data-lock data-mark="'+k+'" data-size="'+(k==='word'?'1.55rem':'1.45rem')+'"></div></div><div class="tx"><h3>'+m.name+'</h3><p class="mut">'+m.idea+'</p><p><b>Плюс.</b> <span class="mut">'+m.plus+'</span></p><p><b>Риск.</b> <span class="mut">'+m.risk+'</span></p><div style="display:flex;align-items:flex-end;gap:1rem;margin-top:auto;padding-top:.5rem" data-surface="light"><div data-lock data-mark="'+k+'" data-only="mark" data-size="16px"></div><div data-lock data-mark="'+k+'" data-only="mark" data-size="28px"></div><div data-lock data-mark="'+k+'" data-only="mark" data-size="48px"></div><button class="btn" type="button" data-try="mark" data-val="'+k+'" style="margin-left:auto"></button></div></div></article>';
+}).join('');
+
+document.getElementById('pals').innerHTML=Object.keys(PALS).map(function(k){
+  var p=PALS[k];
+  return '<article class="card media" style="background:#fff;color:#0A0A0A"><div class="pal"><div data-surface="dark" style="background:'+p.ink+'"><div data-lock data-pal="'+k+'" data-dir="stroy" data-size="1.15rem"></div></div><div data-surface="light" style="background:'+p.paper+'"><div data-lock data-pal="'+k+'" data-dir="med" data-size="1.15rem"></div></div></div><div class="chips"><i style="background:'+p.ink+'"></i><i style="background:'+p.paper+'"></i><i style="background:'+p.acc+'"></i><i style="background:'+p.accd+'"></i></div><div class="tx"><h3>'+p.name+'</h3><p style="color:#444">'+p.idea+'</p><p><b>Кому идёт.</b> <span style="color:#444">'+p.fit+'</span></p><p><b>Риск.</b> <span style="color:#444">'+p.risk+'</span></p><div style="margin-top:auto;padding-top:.5rem"><button class="btn" type="button" data-try="pal" data-val="'+k+'" style="background:#0A0A0A"></button></div></div></article>';
+}).join('');
+
+document.addEventListener('click',function(e){
+  var b=e.target.closest('.seg button');
+  if(b){set(b.parentNode.dataset.set,b.dataset.val,true);return;}
+  var t=e.target.closest('[data-try]');
+  if(t){set(t.dataset.try,t.dataset.val,true);return;}
+});
+var cp=document.getElementById('copy');
+cp.addEventListener('click',function(){
+  var txt=document.getElementById('cur').textContent;
+  function done(ok){cp.textContent=ok?'Скопировано':'Выделите текст слева';setTimeout(function(){cp.textContent='Скопировать выбор';},1800);}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){done(true)},function(){done(false)});else done(false);
+});
+sync();
+/* пока человек ничего не нажал, сцена сама показывает направления */
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  var order=['all','stroy','bas','agro','med'],i=0;
+  setInterval(function(){if(!auto)return;i=(i+1)%order.length;S.dir=order[i];sync();},2400);
+}
+})();
+</script>
+</body>
+</html>
