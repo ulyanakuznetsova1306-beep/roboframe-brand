@@ -149,17 +149,32 @@ footer{padding-block:2.5rem;font-size:.9rem}
 
 <section>
   <div class="wrap">
-    <span class="lab">03 · Четыре знака</span>
-    <h2>Четыре способа нарисовать рамку и точку</h2>
-    <p class="lead">Все четыре построены на сетке 100 × 100 с одной толщиной линии. Нажмите «Примерить», и знак встанет на всю страницу.</p>
+    <span class="lab">03 · Пять знаков</span>
+    <h2>Пять способов нарисовать рамку и точку</h2>
+    <p class="lead">Все пять построены на модульной сетке. Нажмите «Примерить», и знак встанет на всю страницу.</p>
     <div class="grid" id="marks"></div>
+    <div class="row" style="align-items:center">
+      <svg viewBox="-24 -16 138 122" style="flex:0 1 20rem;min-width:0;width:100%;max-width:20rem;color:var(--ink)" role="img" aria-label="Построение знака «Угол и точка» на сетке 16 на 16 модулей">
+        <g stroke="var(--rule)" stroke-width=".5" fill="none"><path d="M18.75 0H100V81.25"/><path d="M25 0V81.25M31.25 0V81.25M37.5 0V81.25M43.75 0V81.25M50 0V81.25M56.25 0V81.25M62.5 0V81.25M68.75 0V81.25M75 0V81.25M81.25 0V81.25M87.5 0V81.25M93.75 0V81.25M18.75 6.25H100M18.75 12.5H100M18.75 18.75H100M18.75 25H100M18.75 31.25H100M18.75 37.5H100M18.75 43.75H100M18.75 50H100M18.75 56.25H100M18.75 62.5H100M18.75 68.75H100M18.75 75H100"/></g>
+        <path d="M0 0H18.75V81.25H100V100H0Z" fill="currentColor"/>
+        <circle cx="81.25" cy="18.75" r="18.75" fill="var(--acc)"/>
+        <g stroke="var(--acc)" stroke-width=".7" fill="none"><path d="M0 -7H100M0 -9.5V-4.5M62.5 -9.5V-4.5M100 -9.5V-4.5"/><path d="M18.75 59.4H62.5" stroke-dasharray="2 1.6"/><path d="M-7 0V100M-9.5 0H-4.5M-9.5 81.25H-4.5M-9.5 100H-4.5"/></g>
+        <g font-family="JetBrains Mono,Menlo,monospace" font-size="5" fill="var(--acc)" text-anchor="middle"><text x="31" y="-10">10</text><text x="81.25" y="-10">6</text><text x="40.6" y="56.5">7</text><text x="-10.5" y="42" text-anchor="end">13</text><text x="-10.5" y="92.5" text-anchor="end">3</text></g>
+      </svg>
+      <div class="tx" style="display:flex;flex-direction:column;gap:.7rem">
+        <span class="lab">Построение · «Угол и точка»</span>
+        <h3>Сетка 16 × 16 модулей</h3>
+        <p class="mut">Полка и стойка угла — по 3 модуля. Круг — 6 модулей, вписан в свободный верхний правый угол. Между стойкой и кругом остаётся 7 модулей воздуха.</p>
+        <p class="mut">Эта же сетка становится фирменным приёмом направления «Строй»: тонкие линии за знаком читаются как чертёж и разметка стены. Нажмите «Строй» наверху, чтобы увидеть.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section class="s-dark" data-surface="dark">
   <div class="wrap">
     <span class="lab">04 · Палитры</span>
-    <h2>Пять цветовых характеров</h2>
+    <h2>Шесть цветовых характеров</h2>
     <p class="lead">У каждой палитры тёмный цвет, светлый фон и один акцент. Цвета направлений поверх любой палитры одни и те же.</p>
     <div class="grid" id="pals"></div>
   </div>
@@ -214,12 +229,14 @@ footer{padding-block:2.5rem;font-size:.9rem}
 <script>
 (function(){
 var MARKS={
+  corner:{name:'Угол и точка',short:'Угол',idea:'Толстый угол — стена и пол, строительный угольник, половина рамки. Круг в свободном углу — точка, результат.',plus:'Всего два элемента, читается в любом размере. Угол говорит о стройке, но не привязан к ней намертво.',risk:'Угол похож на латинскую L, а не на первую букву названия; сочетание угла и круга встречается у других брендов.'},
   frame:{name:'Рамка и точка',short:'Рамка',idea:'Две скобы образуют рамку, открытую по диагонали вверх. Точка стоит в центре.',plus:'Самый спокойный и универсальный. Рамка не замкнута: компании есть куда расти.',risk:'Рамок в логотипах много, нужна проверка на схожесть.'},
   letter:{name:'Буква Р',short:'Буква Р',idea:'Квадратная рамка на стойке складывается в русскую «Р». Точка внутри буквы.',plus:'Привязан к названию: первая буква, рамка и точка в одном знаке. Легко запомнить.',risk:'В латинице читается как P; монограмм из одной буквы много.'},
   brackets:{name:'Скобки',short:'Скобки',idea:'Две квадратные скобки держат точку между собой. Рамка сведена к самому простому: открыл, сделал, закрыл.',plus:'Самый лёгкий и воздушный. Точке внутри просторно, формы направлений читаются лучше всего.',risk:'Скобки напоминают о программном коде: компанию могут принять за софтверную.'},
   word:{name:'Слово',short:'Слово',idea:'Отдельного знака нет. В названии обе «О» стали рамками, во второй стоит точка.',plus:'Название работает само. Выглядит дорого и взросло.',risk:'Для аватара и шильда остаётся одна рамка с точкой, без слова она безлика.'}
 };
 var PALS={
+  pine:{name:'Хвоя',paper:'#F2F0EB',ink:'#19221E',acc:'#2B5B4B',accd:'#74C2A6',onacc:'#FFFFFF',idea:'Почти чёрный с зеленью, тёплая бумага и спокойный хвойный зелёный. Гамма с вашего эскиза.',fit:'Спокойная и взрослая: подходит стройке, агро и меду.',risk:'Неяркая: на площадке и на технике акцент придётся усиливать.'},
   mono:{name:'Монохром',paper:'#F5F5F3',ink:'#0A0A0A',acc:'#0A0A0A',accd:'#FFFFFF',onacc:'#FFFFFF',idea:'Чёрный и белый. Цвет появляется только у направлений.',fit:'Подходит всем направлениям сразу. Рекомендуемая база.',risk:'Без цвета направления выглядит строго и холодно.'},
   cobalt:{name:'Кобальт',paper:'#F1F3F9',ink:'#0F1B3D',acc:'#2F5BFF',accd:'#7F9BFF',onacc:'#FFFFFF',idea:'Глубокий синий и яркий кобальт. Цвет инженерных компаний.',fit:'Доверие и точность: хорошо для застройщиков, меда и госзаказчиков.',risk:'Синих технологических брендов очень много.'},
   clay:{name:'Глина',paper:'#F3EEE6',ink:'#221C18',acc:'#D9481F',accd:'#FF7A4D',onacc:'#FFFFFF',idea:'Тёплый уголь, песок и обожжённая глина. Цвет материала.',fit:'Стройка и агро: земля, кирпич, ремесло.',risk:'Меньше ощущения технологии, для меда слишком тёплая.'},
@@ -228,26 +245,35 @@ var PALS={
 };
 var DIRS={
   all:{name:'Общий',label:'',shape:'sq',color:null,desc:'Знак всей компании'},
-  stroy:{name:'Строй',label:'Строй',shape:'gr',color:'#F2A900',desc:'Роботизированная отделка и строительные работы',why:'Сетка — координаты, по которым робот ведёт инструмент по стене.'},
+  stroy:{name:'Строй',label:'Строй',shape:'sg',color:'#F2A900',desc:'Роботизированная отделка и строительные работы',why:'За знаком появляется тонкая чертёжная сетка: разметка стены, по которой работает робот.'},
   bas:{name:'Беспилотные',label:'Беспилотные системы',shape:'tr',color:'#8B6BFF',desc:'Гражданские беспилотные системы',why:'Треугольник — курс и стрелка направления.'},
   agro:{name:'Агро',label:'Агро',shape:'ci',color:'#4CB648',desc:'Автономная техника для поля и теплицы',why:'Круг — зерно и семя.'},
   med:{name:'Мед',label:'Мед',shape:'pl',color:'#12A9C4',desc:'Роботизированные системы для медицины',why:'Крест — привычный знак медицины.'}
 };
-var S={mark:'frame',pal:'mono',dir:'all'},auto=true;
-try{var sv=JSON.parse(localStorage.getItem('rf-brand')||'null');if(sv&&MARKS[sv.mark]&&PALS[sv.pal]&&DIRS[sv.dir]){S=sv;auto=false;}}catch(e){}
+var S={mark:'corner',pal:'pine',dir:'all'},auto=true;
+try{var sv=JSON.parse(localStorage.getItem('rf-brand2')||'null');if(sv&&MARKS[sv.mark]&&PALS[sv.pal]&&DIRS[sv.dir]){S=sv;auto=false;}}catch(e){}
 
 function shape(k,cx,cy,s,f){
+  if(k==='sg')k='sq';
   if(k==='gr'){var c=s*0.5,g=s*0.2,o=c+g/2,r='';[[-o,-o],[g/2,-o],[-o,g/2],[g/2,g/2]].forEach(function(p){r+='<rect x="'+(cx+p[0])+'" y="'+(cy+p[1])+'" width="'+c+'" height="'+c+'" fill="'+f+'"/>';});return r;}
   if(k==='ci')return '<circle cx="'+cx+'" cy="'+cy+'" r="'+(s*0.58)+'" fill="'+f+'"/>';
   if(k==='pl'){var t=s*0.4,l=s*1.2;return '<rect x="'+(cx-t/2)+'" y="'+(cy-l/2)+'" width="'+t+'" height="'+l+'" fill="'+f+'"/><rect x="'+(cx-l/2)+'" y="'+(cy-t/2)+'" width="'+l+'" height="'+t+'" fill="'+f+'"/>';}
   if(k==='tr'){var h=s*0.64;return '<polygon points="'+cx+','+(cy-h)+' '+(cx+h)+','+(cy+h*0.82)+' '+(cx-h)+','+(cy+h*0.82)+'" fill="'+f+'"/>';}
   return '<rect x="'+(cx-s/2)+'" y="'+(cy-s/2)+'" width="'+s+'" height="'+s+'" fill="'+f+'"/>';
 }
+function grid(x0,y0,x1,y1,st,fg){
+  var r='<g stroke="'+fg+'" stroke-width=".7" opacity=".34">',x,y;
+  for(x=x0+st;x<x1-0.01;x+=st)r+='<path d="M'+x+' '+y0+'V'+y1+'"/>';
+  for(y=y0+st;y<y1-0.01;y+=st)r+='<path d="M'+x0+' '+y+'H'+x1+'"/>';
+  return r+'</g>';
+}
 function inner(m,sh,fg,dot){
-  if(m==='frame')return '<path d="M17 64V17H64" fill="none" stroke="'+fg+'" stroke-width="14"/><path d="M36 83H83V36" fill="none" stroke="'+fg+'" stroke-width="14"/>'+shape(sh,50,50,16,dot);
-  if(m==='brackets')return '<path d="M38 15H19V85H38" fill="none" stroke="'+fg+'" stroke-width="13"/><path d="M62 15H81V85H62" fill="none" stroke="'+fg+'" stroke-width="13"/>'+shape(sh,50,50,17,dot);
-  if(m==='letter')return '<rect x="20" y="10" width="14" height="80" fill="'+fg+'"/><rect x="27" y="17" width="46" height="46" fill="none" stroke="'+fg+'" stroke-width="14"/>'+shape(sh,50,40,13,dot);
-  return '<rect x="17" y="17" width="66" height="66" fill="none" stroke="'+fg+'" stroke-width="14"/>'+shape(sh,50,50,18,dot);
+  var g=sh==='sg';
+  if(m==='corner'){var k=(sh==='sq'||sh==='sg')?'ci':sh;return (g?grid(18.75,0,100,81.25,6.25,fg):'')+'<path d="M0 0H18.75V81.25H100V100H0Z" fill="'+fg+'"/>'+shape(k,81.25,18.75,k==='ci'?32.3:27,dot);}
+  if(m==='frame')return (g?grid(24,24,76,76,6.5,fg):'')+'<path d="M17 64V17H64" fill="none" stroke="'+fg+'" stroke-width="14"/><path d="M36 83H83V36" fill="none" stroke="'+fg+'" stroke-width="14"/>'+shape(sh,50,50,16,dot);
+  if(m==='brackets')return (g?grid(25.5,21.5,74.5,78.5,7,fg):'')+'<path d="M38 15H19V85H38" fill="none" stroke="'+fg+'" stroke-width="13"/><path d="M62 15H81V85H62" fill="none" stroke="'+fg+'" stroke-width="13"/>'+shape(sh,50,50,17,dot);
+  if(m==='letter')return (g?grid(34,24,66,56,6.4,fg):'')+'<rect x="20" y="10" width="14" height="80" fill="'+fg+'"/><rect x="27" y="17" width="46" height="46" fill="none" stroke="'+fg+'" stroke-width="14"/>'+shape(sh,50,40,13,dot);
+  return (g?grid(24,24,76,76,6.5,fg):'')+'<rect x="17" y="17" width="66" height="66" fill="none" stroke="'+fg+'" stroke-width="14"/>'+shape(sh,50,50,18,dot);
 }
 function svg(m,sh,fg,dot,size,label){
   return '<svg viewBox="0 0 100 100" style="width:'+size+';height:'+size+'"'+(label?' role="img" aria-label="'+label+'"':' aria-hidden="true"')+'>'+inner(m,sh,fg,dot)+'</svg>';
@@ -295,7 +321,7 @@ function sync(){
   var d=DIRS[S.dir];
   document.getElementById('cur').textContent='Знак «'+MARKS[S.mark].name+'», палитра «'+PALS[S.pal].name+'»';
   applyPal();renderLocks();
-  try{localStorage.setItem('rf-brand',JSON.stringify(S));}catch(e){}
+  try{localStorage.setItem('rf-brand2',JSON.stringify(S));}catch(e){}
 }
 function set(k,v,user){if(user)auto=false;S[k]=v;sync();}
 
