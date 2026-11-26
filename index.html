@@ -228,7 +228,7 @@ var PALS={
 };
 var DIRS={
   all:{name:'Общий',label:'',shape:'sq',color:null,desc:'Знак всей компании'},
-  stroy:{name:'Строй',label:'Строй',shape:'sq',color:'#F2A900',desc:'Роботизированная отделка и строительные работы',why:'Квадрат — модуль, кирпич, плитка.'},
+  stroy:{name:'Строй',label:'Строй',shape:'gr',color:'#F2A900',desc:'Роботизированная отделка и строительные работы',why:'Сетка — координаты, по которым робот ведёт инструмент по стене.'},
   bas:{name:'Беспилотные',label:'Беспилотные системы',shape:'tr',color:'#8B6BFF',desc:'Гражданские беспилотные системы',why:'Треугольник — курс и стрелка направления.'},
   agro:{name:'Агро',label:'Агро',shape:'ci',color:'#4CB648',desc:'Автономная техника для поля и теплицы',why:'Круг — зерно и семя.'},
   med:{name:'Мед',label:'Мед',shape:'pl',color:'#12A9C4',desc:'Роботизированные системы для медицины',why:'Крест — привычный знак медицины.'}
@@ -237,6 +237,7 @@ var S={mark:'frame',pal:'mono',dir:'all'},auto=true;
 try{var sv=JSON.parse(localStorage.getItem('rf-brand')||'null');if(sv&&MARKS[sv.mark]&&PALS[sv.pal]&&DIRS[sv.dir]){S=sv;auto=false;}}catch(e){}
 
 function shape(k,cx,cy,s,f){
+  if(k==='gr'){var c=s*0.5,g=s*0.2,o=c+g/2,r='';[[-o,-o],[g/2,-o],[-o,g/2],[g/2,g/2]].forEach(function(p){r+='<rect x="'+(cx+p[0])+'" y="'+(cy+p[1])+'" width="'+c+'" height="'+c+'" fill="'+f+'"/>';});return r;}
   if(k==='ci')return '<circle cx="'+cx+'" cy="'+cy+'" r="'+(s*0.58)+'" fill="'+f+'"/>';
   if(k==='pl'){var t=s*0.4,l=s*1.2;return '<rect x="'+(cx-t/2)+'" y="'+(cy-l/2)+'" width="'+t+'" height="'+l+'" fill="'+f+'"/><rect x="'+(cx-l/2)+'" y="'+(cy-t/2)+'" width="'+l+'" height="'+t+'" fill="'+f+'"/>';}
   if(k==='tr'){var h=s*0.64;return '<polygon points="'+cx+','+(cy-h)+' '+(cx+h)+','+(cy+h*0.82)+' '+(cx-h)+','+(cy+h*0.82)+'" fill="'+f+'"/>';}
